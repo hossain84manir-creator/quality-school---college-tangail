@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কোয়ালিটি স্কুল এন্ড কলেজ, টাঙ্গাইল</title>
+  <!-- Google Fonts: Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#052E1E',
+              primary: '#0B5338',
+              light: '#E8F3EE',
+              gold: '#F5B82E',
+              goldHover: '#E0A31A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+    .hero-bg {
+      background: radial-gradient(circle at 80% 20%, rgba(245, 184, 46, 0.14) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(16, 185, 129, 0.16) 0%, transparent 50%),
+                  linear-gradient(145deg, #042417 0%, #09442D 55%, #052E1E 100%);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receiptPrintable, #receiptPrintable * {
+        visibility: visible;
+      }
+      #receiptPrintable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+  <!-- 1. ULTRA-CLEAN STICKY HEADER (ZERO OVERLAP ON MOBILE & DESKTOP) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- Logo & Institution Name -->
+        <a href="#home" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
+            <i class="fa-solid fa-graduation-cap text-brand-gold text-lg sm:text-xl"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-bold text-brand-dark leading-tight truncate">
+              কোয়ালিটি স্কুল এন্ড কলেজ, টাঙ্গাইল
+            </h1>
+            <p class="text-[11px] sm:text-xs font-medium text-emerald-700 truncate">
+              স্থাপিত: ২০০৬ খ্রি. • প্রথম থেকে দ্বাদশ শ্রেণি
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-slate-700">
+          <a href="#home" class="text-brand-primary hover:text-brand-dark transition">হোম</a>
+          <a href="#residential" class="hover:text-brand-primary transition">আবাসিক ও অভিভাবক বার্তা</a>
+          <a href="#online-fee" class="hover:text-brand-primary transition">অনলাইন ফি</a>
+          <a href="#admission" class="hover:text-brand-primary transition">ভর্তি তথ্য</a>
+          <a href="#contact" class="hover:text-brand-primary transition">যোগাযোগ</a>
+        </nav>
+
+        <!-- Action Buttons & Mobile Menu Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openFeeModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+            <i class="fa-solid fa-credit-card text-amber-600"></i>
+            <span>অনলাইন ফি</span>
+          </button>
+          <a href="#admission" class="inline-flex items-center gap-1.5 bg-brand-primary hover:bg-brand-dark text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-file-signature text-brand-gold"></i>
+            <span>অনলাইন ভর্তি</span>
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="মেনু" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-700">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1.5 shadow-lg">
+      <a href="#home" class="block px-3.5 py-2.5 rounded-xl bg-brand-light text-brand-dark font-semibold">হোম</a>
+      <a href="#residential" class="block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">আবাসিক অভিভাবকদের বার্তা</a>
+      <a href="#online-fee" class="block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">অনলাইনে বেতন / ফি প্রদান</a>
+      <a href="#admission" class="block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">অনলাইন ভর্তি ফরম</a>
+      <a href="#contact" class="block px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium">ঠিকানা ও যোগাযোগ</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (FIRST PAGE - CRISP, BALANCED & RESPONSIVE) -->
+  <section id="home" class="hero-bg text-white relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 text-center">
+      
+      <!-- Top Badge -->
+      <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-brand-gold/40 text-brand-gold text-xs sm:text-sm font-semibold mb-6">
+        <i class="fa-solid fa-star text-xs"></i>
+        <span>স্থাপিত ২০০৬ • প্রথম থেকে দ্বাদশ শ্রেণি • আবাসিক ও অনাবাসিক</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.25] tracking-tight max-w-4xl mx-auto">
+        আপনার সন্তানের উজ্জ্বল ভবিষ্যৎ ও 
+        <span class="text-brand-gold">আদর্শ মানুষ গড়ার</span> 
+        বিশ্বস্ত ঠিকানা
+      </h2>
+
+      <!-- Subtitle -->
+      <p class="mt-5 text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto leading-relaxed">
+        আধুনিক পাঠদান, নিবিড় আবাসিক তত্ত্বাবধান, পাঁচ ওয়াক্ত নামাজ, পুষ্টিকর খাবার ও সুশৃঙ্খল পরিবেশে প্রতিটি শিক্ষার্থীকে যোগ্য নাগরিক হিসেবে গড়ে তোলাই আমাদের লক্ষ্য।
+      </p>
+
+      <!-- Primary Dual CTA Buttons -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 max-w-lg sm:max-w-none mx-auto">
+        <a href="#admission" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-bold text-base sm:text-lg px-7 py-3.5 rounded-xl shadow-lg transition">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>অনলাইন ভর্তি ফরম</span>
+        </a>
+        <button onclick="openFeeModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-base sm:text-lg px-7 py-3.5 rounded-xl backdrop-blur-sm transition">
+          <i class="fa-solid fa-wallet text-brand-gold"></i>
+          <span>অনলাইন বেতন / ফি প্রদান</span>
+        </button>
+      </div>
+
+      <!-- Quick Highlights Bar -->
+      <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="text-xl sm:text-2xl font-bold text-brand-gold">২০০৬ খ্রি.</div>
+          <div class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">গৌরবময় প্রতিষ্ঠা</div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="text-xl sm:text-2xl font-bold text-brand-gold">১ম - ১২শ</div>
+          <div class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">শ্রেণি পর্যন্ত পাঠদান</div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="text-xl sm:text-2xl font-bold text-brand-gold">আবাসিক কেয়ার</div>
+          <div class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">২৪ ঘণ্টা শিক্ষক তত্ত্বাবধান</div>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
+          <div class="text-xl sm:text-2xl font-bold text-brand-gold">ডিজিটাল সেবা</div>
+          <div class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">অনলাইন ভর্তি ও ফি পেমেন্ট</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. RESIDENTIAL GUARDIAN MESSAGE & 4 PILLARS (পড়াশোনা, নামাজ, খাবার, খেলাধুলা) -->
+  <section id="residential" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Heartfelt Message for Residential Guardians -->
+      <div class="bg-gradient-to-br from-emerald-50 via-white to-amber-50/50 border border-emerald-200/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm mb-16">
+        <div class="max-w-4xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-dark text-brand-gold text-xs sm:text-sm font-semibold mb-4">
+            <i class="fa-solid fa-heart"></i>
+            <span>আবাসিক অভিভাবকদের উদ্দেশ্যে বিশেষ বার্তা</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-dark leading-snug mb-5">
+            আপনার সন্তান আমাদের কাছে শুধু শিক্ষার্থী নয়, আমাদের পরিবারেরই একজন সদস্য
+          </h3>
+          <div class="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed">
+            <p>
+              <strong>সম্মানিত অভিভাবকবৃন্দ,</strong><br />
+              আসসালামু আলাইকুম। আপনার আদরের সন্তানকে যখন আপনি আবাসিক হোস্টেলে রেখে যান, তখন তার নিরাপত্তা, স্বাস্থ্য, পড়াশোনা ও নৈতিক চরিত্র নিয়ে আপনার মনের উদ্বেগ আমরা গভীরভাবে উপলব্ধি করি। কোয়ালিটি স্কুল এন্ড কলেজ, টাঙ্গাইল-এ আমরা প্রতিটি আবাসিক শিক্ষার্থীকে পিতৃ-মাতৃস্নেহে আগলে রাখি।
+            </p>
+            <p>
+              আমাদের আবাসিক শাখায় একজন শিক্ষার্থীর ভোরের ফজরের নামাজ থেকে শুরু করে রাতের ঘুম পর্যন্ত প্রতিটি মুহূর্ত অভিজ্ঞ আবাসিক শিক্ষকদের নিবিড় তত্ত্বাবধানে পরিচালিত হয়। মোবাইল বা অসৎ সঙ্গের ক্ষতিকর প্রভাবমুক্ত থেকে আপনার সন্তান যেন একাডেমিক ফলাফলের পাশাপাশি একজন আদর্শ, নামাজি ও সুস্বাস্থ্যের অধিকারী মানুষ হয়ে গড়ে ওঠে—সেই নিশ্চয়তাই আমরা দিচ্ছি।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pillars of Residential Care -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-sm font-bold text-brand-primary bg-brand-light px-4 py-1.5 rounded-full">আবাসিক জীবনের ৪টি মূল স্তম্ভ</span>
+        <h3 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-3">পড়াশোনা, নামাজ, খাবার ও খেলাধুলার সমন্বিত ব্যবস্থা</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
+        
+        <!-- Pillar 1: পড়াশোনা -->
+        <div class="rounded-3xl p-7 bg-slate-50 border border-slate-200/80 hover:border-brand-primary/40 transition shadow-sm">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-gold flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">০১. একাডেমিক উৎকর্ষ</span>
+              <h4 class="text-2xl font-bold text-slate-900">নিবিড় পড়াশোনা ও স্টাডি কেয়ার</h4>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            শ্রেণিকক্ষের নিয়মিত পাঠদানের পাশাপাশি সকাল ও সন্ধ্যায় আবাসিক শিক্ষকদের সরাসরি তত্ত্বাবধানে বাধ্যতামূলক স্টাডি আওয়ার পরিচালিত হয়। ফলে বাসায় আলাদা প্রাইভেট টিউটরের প্রয়োজন হয় না।
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700 font-medium">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> প্রতিদিনের পড়া প্রতিদিনই আদায় করা হয়</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> দুর্বল ও অমনোযোগী শিক্ষার্থীদের জন্য স্পেশাল কেয়ার</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> সাপ্তাহিক ও মাসিক মডেল টেস্ট ও ফলাফল মূল্যায়ন</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2: নামাজ ও নৈতিক শিক্ষা -->
+        <div class="rounded-3xl p-7 bg-slate-50 border border-slate-200/80 hover:border-brand-primary/40 transition shadow-sm">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-gold flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-mosque"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">০২. ধর্মীয় ও নৈতিক মূল্যবোধ</span>
+              <h4 class="text-2xl font-bold text-slate-900">পাঁচ ওয়াক্ত নামাজ ও নৈতিক শিক্ষা</h4>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            আধুনিক শিক্ষার পাশাপাশি ধর্মীয় অনুশাসন ও নৈতিক চরিত্র গঠনে আমরা সর্বোচ্চ গুরুত্ব দিয়ে থাকি। শিক্ষকদের সাথে জামাতে পাঁচ ওয়াক্ত নামাজ আদায় সকল আবাসিক শিক্ষার্থীর জন্য বাধ্যতামূলক।
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700 font-medium">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> ফজর থেকে এশা পর্যন্ত জামাতে নামাজ আদায়</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> সহিহ-শুদ্ধভাবে পবিত্র কুরআন তিলাওয়াত শিক্ষা</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> বড়দের প্রতি শ্রদ্ধা, শৃঙ্খলা ও আদব-কায়দা অনুশীলন</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 3: পুষ্টিকর খাবার -->
+        <div class="rounded-3xl p-7 bg-slate-50 border border-slate-200/80 hover:border-brand-primary/40 transition shadow-sm">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-gold flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">০৩. সুস্বাস্থ্য ও পুষ্টি</span>
+              <h4 class="text-2xl font-bold text-slate-900">মানসম্মত ও পুষ্টিকর খাবার</h4>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            বাড়ন্ত বয়সের শিক্ষার্থীদের শারীরিক ও মানসিক বিকাশের কথা বিবেচনা করে নিজস্ব তত্ত্বাবধানে সম্পূর্ণ ঘরোয়া ও স্বাস্থ্যসম্মত পরিবেশে প্রতিদিন সুষম খাবার পরিবেশন করা হয়।
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700 font-medium">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> দৈনিক ৪ বেলা খাবার (সকাল, দুপুর, বিকেলের নাস্তা ও রাত)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> সাপ্তাহিক রুটিন অনুযায়ী মাছ, মাংস, ডিম, ডাল ও সবজি</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> ২৪ ঘণ্টা শতভাগ বিশুদ্ধ ফিল্টারকৃত পানির ব্যবস্থা</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 4: খেলাধুলা ও শরীরচর্চা -->
+        <div class="rounded-3xl p-7 bg-slate-50 border border-slate-200/80 hover:border-brand-primary/40 transition shadow-sm">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-gold flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-futbol"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">০৪. শারীরিক ও মানসিক বিকাশ</span>
+              <h4 class="text-2xl font-bold text-slate-900">নিয়মিত খেলাধুলা ও শরীরচর্চা</h4>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            সুস্থ দেহে সুস্থ মন—এই নীতিতে বিশ্বাসী হয়ে আমরা শিক্ষার্থীদের একঘেয়েমি দূর করতে প্রতিদিন আসরের নামাজের পর নির্ধারিত সময়ে খেলাধুলা ও শরীরচর্চার সুযোগ দিয়ে থাকি।
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700 font-medium">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> প্রতিদিন বিকেলে নির্ধারিত সময়ে আউটডোর ও ইনডোর খেলা</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> সকালে নিয়মিত অ্যাসেম্বলি ও হালকা শরীরচর্চা (পিটি)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-primary"></i> বার্ষিক ক্রীড়া প্রতিযোগিতা ও সাংস্কৃতিক অনুষ্ঠান</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Residential Daily Routine Table -->
+      <div class="bg-brand-dark text-white rounded-3xl p-6 sm:p-10 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-brand-gold text-sm font-bold uppercase tracking-wider">সুশৃঙ্খল জীবনযাপন</span>
+            <h4 class="text-2xl sm:text-3xl font-bold mt-1">আবাসিক শিক্ষার্থীদের দৈনিক রুটিন</h4>
+          </div>
+          <span class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl text-sm text-emerald-100">
+            <i class="fa-solid fa-clock text-brand-gold"></i>
+            <span>২৪ ঘণ্টা আবাসিক শিক্ষক তত্ত্বাবধান</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
+            <div class="text-brand-gold font-bold text-sm">ভোর ৫:০০ - সকাল ৮:৩০</div>
+            <div class="font-bold text-lg mt-1">ফজর, কুরআন ও সকালের পড়া</div>
+            <p class="text-xs text-emerald-100/80 mt-1">ফজরের নামাজ, কুরআন শিক্ষা, প্রাতঃকালীন স্টাডি ও সকালের নাস্তা।</p>
+          </div>
+          <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
+            <div class="text-brand-gold font-bold text-sm">সকাল ৯:০০ - দুপুর ২:৩০</div>
+            <div class="font-bold text-lg mt-1">একাডেমিক ক্লাস ও জোহর</div>
+            <p class="text-xs text-emerald-100/80 mt-1">অ্যাসেম্বলি, শ্রেণিকক্ষে নিয়মিত পাঠদান, জোহরের নামাজ ও দুপুরের খাবার।</p>
+          </div>
+          <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
+            <div class="text-brand-gold font-bold text-sm">বিকেল ৪:০০ - সন্ধ্যা ৬:০০</div>
+            <div class="font-bold text-lg mt-1">আসর, খেলাধুলা ও নাস্তা</div>
+            <p class="text-xs text-emerald-100/80 mt-1">আসরের নামাজ, বিকেলের নাস্তা এবং মাঠে খেলাধুলা ও শরীরচর্চা।</p>
+          </div>
+          <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
+            <div class="text-brand-gold font-bold text-sm">সন্ধ্যা ৬:১৫ - রাত ১০:৩০</div>
+            <div class="font-bold text-lg mt-1">মাগরিব, নৈশ স্টাডি ও এশা</div>
+            <p class="text-xs text-emerald-100/80 mt-1">মাগরিব ও এশার নামাজ, শিক্ষকদের তত্ত্বাবধানে বিশেষ পড়াশোনা, রাতের খাবার ও ঘুম।</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. ONLINE FEE PAYMENT SECTION (অনলাইনে ফি প্রদান ও ডিজিটাল রসিদ) -->
+  <section id="online-fee" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-sm font-bold text-amber-800 bg-amber-100 px-4 py-1.5 rounded-full">ডিজিটাল পেমেন্ট সুবিধা</span>
+        <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">ঘরে বসেই অনলাইনে বেতন ও ফি প্রদান করুন</h3>
+        <p class="text-slate-600 mt-2 text-base sm:text-lg">বিকাশ (bKash), নগদ (Nagad) বা রকেট (Rocket)-এর মাধ্যমে ফি পরিশোধ করে তাৎক্ষণিক ডিজিটাল রসিদ সংগ্রহ করুন।</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Payment Instructions & Merchant Info -->
+        <div class="lg:col-span-5 bg-brand-dark text-white rounded-3xl p-7 sm:p-8 shadow-lg space-y-6">
+          <div>
+            <h4 class="text-xl font-bold text-brand-gold flex items-center gap-2">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>অনলাইন ফি প্রদানের নিয়মাবলি</span>
+            </h4>
+            <p class="text-sm text-emerald-100/80 mt-1">নিচের ৩টি সহজ ধাপে বেতন/ফি পরিশোধ করুন:</p>
+          </div>
+
+          <ol class="space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-gold text-brand-dark font-bold flex items-center justify-center shrink-0">১</span>
+              <div>
+                <strong class="block text-base text-white">মোবাইল ব্যাংকিংয়ে টাকা পাঠান</strong>
+                <span class="text-emerald-100/80">আমাদের অফিসিয়াল পেমেন্ট নম্বরে (<strong class="text-brand-gold">01687172000</strong>) নির্ধারিত ফি Send Money / Payment করুন।</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-gold text-brand-dark font-bold flex items-center justify-center shrink-0">২</span>
+              <div>
+                <strong class="block text-base text-white">ফর্মে তথ্য ও Transaction ID দিন</strong>
+                <span class="text-emerald-100/80">পাশের ফর্মে শিক্ষার্থীর নাম, শ্রেণি, টাকার পরিমাণ এবং মোবাইল ব্যাংকিংয়ের <strong>TrxID</strong> লিখুন।</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-gold text-brand-dark font-bold flex items-center justify-center shrink-0">৩</span>
+              <div>
+                <strong class="block text-base text-white">তাৎক্ষণিক ডিজিটাল রসিদ পান</strong>
+                <span class="text-emerald-100/80">সাবমিট করার সাথে সাথেই স্ক্রিনে পেমেন্ট রসিদ তৈরি হবে যা আপনি প্রিন্ট বা সংরক্ষণ করতে পারবেন।</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="p-4 rounded-2xl bg-white/10 border border-brand-gold/30">
+            <div class="text-xs text-emerald-200">অফিসিয়াল পেমেন্ট নম্বর (বিকাশ / নগদ / রকেট):</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-2xl font-bold text-brand-gold tracking-wider">01687-172000</span>
+              <button type="button" onclick="copyPaymentNumber()" class="text-xs bg-brand-gold text-brand-dark font-bold px-3 py-1.5 rounded-lg hover:bg-brand-goldHover transition">
+                <i class="fa-regular fa-copy"></i> কপি করুন
+              </button>
+            </div>
+            <p id="copyNotice" class="hidden text-xs text-emerald-300 mt-1.5">নম্বরটি কপি হয়েছে!</p>
+          </div>
+        </div>
+
+        <!-- Interactive Online Fee Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 shadow-md border border-slate-200/80">
+          <form id="feePaymentForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+                <input type="text" id="feeStudentName" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">রোল / আইডি নম্বর *</label>
+                <input type="text" id="feeStudentRoll" required placeholder="যেমন: ১০৫" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">শ্রেণি নির্বাচন করুন *</label>
+                <select id="feeClass" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none bg-white">
+                  <option value="">শ্রেণি বাছাই করুন</option>
+                  <option>প্রথম শ্রেণি</option>
+                  <option>দ্বিতীয় শ্রেণি</option>
+                  <option>তৃতীয় শ্রেণি</option>
+                  <option>চতুর্থ শ্রেণি</option>
+                  <option>পঞ্চম শ্রেণি</option>
+                  <option>ষষ্ঠ শ্রেণি</option>
+                  <option>সপ্তম শ্রেণি</option>
+                  <option>অষ্টম শ্রেণি</option>
+                  <option>নবম শ্রেণি</option>
+                  <option>দশম শ্রেণি</option>
+                  <option>একাদশ শ্রেণি</option>
+                  <option>দ্বাদশ শ্রেণি</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">ফি-এর ধরন *</label>
+                <select id="feeType" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none bg-white">
+                  <option>মাসিক বেতন</option>
+                  <option>আবাসিক হোস্টেল ফি</option>
+                  <option>মাসিক বেতন + আবাসিক ফি</option>
+                  <option>ভর্তি / সেশন ফি</option>
+                  <option>পরীক্ষার ফি</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">মাসের নাম *</label>
+                <select id="feeMonth" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none bg-white">
+                  <option>জানুয়ারি</option>
+                  <option>ফেব্রুয়ারি</option>
+                  <option>মার্চ</option>
+                  <option>এপ্রিল</option>
+                  <option>মে</option>
+                  <option>জুন</option>
+                  <option>জুলাই</option>
+                  <option>আগস্ট</option>
+                  <option>সেপ্টেম্বর</option>
+                  <option>অক্টোবর</option>
+                  <option>নভেম্বর</option>
+                  <option selected>ডিসেম্বর</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">টাকার পরিমাণ (৳) *</label>
+                <input type="number" id="feeAmount" required min="100" placeholder="যেমন: 2500" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">পেমেন্ট মাধ্যম *</label>
+                <select id="feeMethod" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none bg-white">
+                  <option value="bKash (বিকাশ)">bKash (বিকাশ)</option>
+                  <option value="Nagad (নগদ)">Nagad (নগদ)</option>
+                  <option value="Rocket (রকেট)">Rocket (রকেট)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">ট্রানজেকশন আইডি (TrxID) *</label>
+                <input type="text" id="feeTrxId" required placeholder="যেমন: BJK78A92X1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none uppercase" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">অভিভাবকের মোবাইল নম্বর *</label>
+                <input type="tel" id="feeGuardianPhone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-primary hover:bg-brand-dark text-white font-bold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-2">
+              <i class="fa-solid fa-receipt text-brand-gold"></i>
+              <span>ফি জমা নিশ্চিত করুন ও রসিদ দেখুন</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ONLINE ADMISSION SECTION (অনলাইন ভর্তি আবেদন) -->
+  <section id="admission" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-50 rounded-3xl p-7 sm:p-10 border border-slate-200/80 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-sm font-bold text-brand-primary bg-brand-light px-4 py-1.5 rounded-full">ভর্তি চলছে (প্রথম - দ্বাদশ শ্রেণি)</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-3">অনলাইন ভর্তি আবেদন ফরম</h3>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">নিচের তথ্যগুলো পূরণ করে জমা দিলে আমাদের ভর্তি অফিস থেকে দ্রুত যোগাযোগ করা হবে।</p>
+        </div>
+
+        <form id="admissionForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম *</label>
+              <input type="text" required placeholder="শিক্ষার্থীর পূর্ণ নাম" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-brand-primary outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">পিতা / অভিভাবকের নাম *</label>
+              <input type="text" required placeholder="অভিভাবকের নাম লিখুন" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-brand-primary outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">ভর্তিচ্ছু শ্রেণি *</label>
+              <select required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-brand-primary outline-none">
+                <option value="">শ্রেণি নির্বাচন করুন</option>
+                <option>প্রথম শ্রেণি</option>
+                <option>দ্বিতীয় শ্রেণি</option>
+                <option>তৃতীয় শ্রেণি</option>
+                <option>চতুর্থ শ্রেণি</option>
+                <option>পঞ্চম শ্রেণি</option>
+                <option>ষষ্ঠ শ্রেণি</option>
+                <option>সপ্তম শ্রেণি</option>
+                <option>অষ্টম শ্রেণি</option>
+                <option>নবম শ্রেণি</option>
+                <option>একাদশ শ্রেণি</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">আবাসিক / অনাবাসিক *</label>
+              <select required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-brand-primary outline-none">
+                <option>আবাসিক (হোস্টেল)</option>
+                <option>অনাবাসিক (ডে-শিফট)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+              <input type="tel" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-brand-primary outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-brand-dark hover:bg-brand-primary text-white font-bold text-lg py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-2">
+            <i class="fa-solid fa-paper-plane text-brand-gold"></i>
+            <span>ভর্তির আবেদন জমা দিন</span>
+          </button>
+
+          <div id="admissionSuccess" class="hidden p-4 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-sm font-semibold text-center">
+            ধন্যবাদ! আপনার ভর্তির প্রাথমিক আবেদন সফলভাবে গৃহীত হয়েছে। শীঘ্রই আমাদের ভর্তি অফিস (+8801687172000) থেকে যোগাযোগ করা হবে।
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER / LAST PAGE (ঠিকানা ও ৩টি ক্যাটাগরির যোগাযোগ নম্বর) -->
+  <footer id="contact" class="bg-brand-dark text-white pt-16 pb-10 border-t-4 border-brand-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-brand-gold text-sm font-semibold mb-3">
+          যোগাযোগ ও ক্যাম্পাস ঠিকানা
+        </span>
+        <h3 class="text-3xl sm:text-4xl font-bold">সরাসরি যোগাযোগ করুন</h3>
+        <p class="text-emerald-100/80 mt-2 text-base">যেকোনো প্রয়োজনে নিচের নির্ধারিত নম্বরগুলোতে সরাসরি কল করুন</p>
+      </div>
+
+      <!-- 3 Categorized Contact Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        
+        <!-- 1. ভর্তি ও বেতন সংক্রান্ত -->
+        <a href="tel:+8801687172000" class="group bg-white/5 hover:bg-white/10 border border-white/15 hover:border-brand-gold/60 rounded-2xl p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <p class="text-emerald-200 text-sm font-medium">ভর্তি ও বেতন সংক্রান্ত</p>
+            <h4 class="text-2xl font-bold text-white mt-1 tracking-wide group-hover:text-brand-gold transition">
+              +8801687172000
+            </h4>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-brand-gold font-semibold">
+            <span>কল করতে ট্যাপ করুন</span>
+            <i class="fa-solid fa-phone"></i>
+          </div>
+        </a>
+
+        <!-- 2. আবাসিক ছাত্রদের সাথে কথা বলার জন্য -->
+        <a href="tel:+8801888379137" class="group bg-white/5 hover:bg-white/10 border border-white/15 hover:border-brand-gold/60 rounded-2xl p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-bed"></i>
+            </div>
+            <p class="text-emerald-200 text-sm font-medium">আবাসিক ছাত্রদের সাথে কথা বলার জন্য</p>
+            <h4 class="text-2xl font-bold text-white mt-1 tracking-wide group-hover:text-brand-gold transition">
+              +8801888379137
+            </h4>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-brand-gold font-semibold">
+            <span>কল করতে ট্যাপ করুন</span>
+            <i class="fa-solid fa-phone"></i>
+          </div>
+        </a>
+
+        <!-- 3. Founder Number -->
+        <a href="tel:+8801711270622" class="group bg-white/5 hover:bg-white/10 border border-white/15 hover:border-brand-gold/60 rounded-2xl p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-gold/15 text-brand-gold flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <p class="text-emerald-200 text-sm font-medium">প্রতিষ্ঠাতা (Founder)</p>
+            <h4 class="text-2xl font-bold text-white mt-1 tracking-wide group-hover:text-brand-gold transition">
+              +8801711270622
+            </h4>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-brand-gold font-semibold">
+            <span>কল করতে ট্যাপ করুন</span>
+            <i class="fa-solid fa-phone"></i>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Campus Address Box on Last Page -->
+      <div class="bg-emerald-950/80 border border-brand-gold/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-brand-gold text-brand-dark flex items-center justify-center text-2xl shrink-0">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">প্রতিষ্ঠানের ঠিকানা</span>
+            <h4 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+              আকুর টাকুর পাড়া, টাঙ্গাইল
+            </h4>
+            <p class="text-emerald-200/80 text-sm sm:text-base mt-1">
+              স্থাপিত: ২০০৬ খ্রি. | প্রথম থেকে দ্বাদশ শ্রেণি (আবাসিক ও অনাবাসিক)
+            </p>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=Akur+Takur+Para+Tangail" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-bold px-6 py-3.5 rounded-xl transition shrink-0">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>গুগল ম্যাপে অবস্থান দেখুন</span>
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-emerald-200/70 text-center">
+        <p>© ২০২৬ কোয়ালিটি স্কুল এন্ড কলেজ, টাঙ্গাইল। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p>আকুর টাকুর পাড়া, টাঙ্গাইল</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- DIGITAL PAYMENT RECEIPT MODAL -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="receiptPrintable" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <div class="text-center border-b border-dashed border-slate-300 pb-4 mb-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-2">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h4 class="text-xl font-bold text-brand-dark">কোয়ালিটি স্কুল এন্ড কলেজ, টাঙ্গাইল</h4>
+        <p class="text-xs text-slate-500">আকুর টাকুর পাড়া, টাঙ্গাইল • ডিজিটাল ফি রসিদ</p>
+      </div>
+
+      <div class="space-y-2.5 text-sm text-slate-700">
+        <div class="flex justify-between"><span class="text-slate-500">রসিদ নং:</span> <strong id="recNo">QSC-202601</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">তারিখ:</span> <strong id="recDate"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong id="recName"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">শ্রেণি ও রোল:</span> <strong id="recClassRoll"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">ফি-এর বিবরণ:</span> <strong id="recTypeMonth"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">পেমেন্ট মাধ্যম:</span> <strong id="recMethod"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">TrxID:</span> <strong id="recTrx" class="font-mono text-brand-primary"></strong></div>
+        <div class="pt-3 border-t border-slate-200 flex justify-between items-center text-base">
+          <span class="font-bold text-slate-800">মোট পরিশোধিত:</span>
+          <span class="text-xl font-bold text-brand-dark" id="recAmount"></span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button onclick="window.print()" class="flex-1 bg-brand-primary hover:bg-brand-dark text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-print"></i> প্রিন্ট / সেভ করুন
+        </button>
+        <button onclick="closeReceiptModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition">
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERACTIVITY -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll smoothly to Online Fee section
+    function openFeeModal() {
+      const feeSection = document.getElementById('online-fee');
+      feeSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('feeStudentName').focus();
+      }, 600);
+    }
+
+    // Copy Payment Number
+    function copyPaymentNumber() {
+      const text = '01687172000';
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      const notice = document.getElementById('copyNotice');
+      notice.classList.remove('hidden');
+      setTimeout(() => notice.classList.add('hidden'), 2500);
+    }
+
+    // Online Fee Form & Receipt Generator
+    const feePaymentForm = document.getElementById('feePaymentForm');
+    const receiptModal = document.getElementById('receiptModal');
+
+    feePaymentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('feeStudentName').value;
+      const roll = document.getElementById('feeStudentRoll').value;
+      const cls = document.getElementById('feeClass').value;
+      const type = document.getElementById('feeType').value;
+      const month = document.getElementById('feeMonth').value;
+      const amount = document.getElementById('feeAmount').value;
+      const method = document.getElementById('feeMethod').value;
+      const trx = document.getElementById('feeTrxId').value.toUpperCase();
+
+      const randomReceipt = 'QSC-' + Math.floor(100000 + Math.random() * 900000);
+      const today = new Date().toLocaleDateString('bn-BD');
+
+      document.getElementById('recNo').textContent = randomReceipt;
+      document.getElementById('recDate').textContent = today;
+      document.getElementById('recName').textContent = name;
+      document.getElementById('recClassRoll').textContent = `${cls} (রোল: ${roll})`;
+      document.getElementById('recTypeMonth').textContent = `${type} - ${month}`;
+      document.getElementById('recMethod').textContent = method;
+      document.getElementById('recTrx').textContent = trx;
+      document.getElementById('recAmount').textContent = `৳ ${amount}/-`;
+
+      receiptModal.classList.remove('hidden');
+      feePaymentForm.reset();
+    });
+
+    function closeReceiptModal() {
+      receiptModal.classList.add('hidden');
+    }
+
+    // Admission Form Submission
+    const admissionForm = document.getElementById('admissionForm');
+    const admissionSuccess = document.getElementById('admissionSuccess');
+    admissionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      admissionSuccess.classList.remove('hidden');
+      admissionForm.reset();
+    });
+  </script>
+</body>
+</html>
